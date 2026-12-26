@@ -72,7 +72,9 @@ export function render(content, problems = [], found = "") {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${clean(c.intro)}">
-${url ? `<link rel="canonical" href="${esc(url)}/"><meta property="og:url" content="${esc(url)}/">` : ""}
+${url ? `<link rel="canonical" href="${esc(url)}/"><meta property="og:url" content="${esc(url)}/">
+<meta property="og:image" content="${esc(url)}/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${title}">
+<meta name="twitter:card" content="summary_large_image">` : ""}
 <script>document.documentElement.classList.add("js");try{if(localStorage.theme==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

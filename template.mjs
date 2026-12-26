@@ -29,21 +29,22 @@ const robot = `<svg class="robot" viewBox="0 0 360 380" role="img" aria-label="A
 <path d="M146 320v32h-16M212 320v32h16" fill="none"/>
 </g></svg>`;
 
-const details = (p) => (p.details?.length ? `<details class="more"><summary>Full details${sr(p.title)}</summary><dl>${p.details.map(([k, v]) => `<div><dt>${clean(k)}</dt><dd>${clean(v)}</dd></div>`).join("")}</dl></details>` : "");
+const details = (p) => (p.details?.length ? `<details class="more"><summary><span>Full details${sr(p.title)}</span><small>${p.details.length} topics</small><i class="plus" aria-hidden="true"></i></summary><dl>${p.details.map(([k, v]) => `<div><dt>${clean(k)}</dt><dd>${clean(v)}</dd></div>`).join("")}</dl></details>` : "");
 const links = (p) => `<p class="links">${btn(p.live, `Live demo${sr(p.title)}`, "dark")}${btn(p.code, `Code${sr(p.title)}`)}</p>`;
 const pic = (p) => (p.image ? `<div class="pic"><img src="${esc(p.image)}" alt="${esc(p.imageAlt)}" loading="lazy"></div>` : "");
 const attrs = (p) => `id="${slug(p.title)}" data-kinds="${esc(p.kinds.join("|"))}"`;
 
-const project = (p) => `
+const project = (p, i) => `
 <article class="project tilt ${esc(p.color ?? "lime")}" ${attrs(p)}>
-  ${pic(p)}
-  <div><h3>${clean(p.title)}${p.draft ? ` <span class="draft">Draft</span>` : ""}</h3><p>${clean(p.summary)}</p>
+  <div class="shot">${pic(p)}</div>
+  <div class="body"><p class="no">Project ${i + 1}</p><h3>${clean(p.title)}${p.draft ? ` <span class="draft">Draft</span>` : ""}</h3><p>${clean(p.summary)}</p>
   <ul class="points">${p.points.map((d) => `<li>${clean(d)}</li>`).join("")}</ul><p class="context">${clean(p.context)}</p>${tags(p.stack)}${links(p)}</div>
   ${details(p)}
 </article>`;
 const small = (p) => `<article class="card tilt" ${attrs(p)}>${pic(p)}<h3>${clean(p.title)}</h3><p>${clean(p.summary)}</p>${tags(p.stack)}${links(p)}</article>`;
 
-export function render(c, problems = []) {
+export function render(content, problems = [], found = "") {
+  const c = { ...content, photo: content.photo || found };
   const title = `${clean(c.name)}, ${clean(c.headline.join(" and "))}`;
   const url = c.siteUrl?.replace(/\/$/, "");
   const all = [...c.projects, ...c.more];

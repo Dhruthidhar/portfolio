@@ -1,6 +1,6 @@
 // node build.mjs        -> writes the live site to dist/ (stops if TODOs remain)
 // node build.mjs --dev  -> preview at http://localhost:4321, drafts included
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -9,6 +9,9 @@ import { render } from "./template.mjs";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const pub = join(root, "public");
 const contentFile = join(root, "content.mjs");
+
+// A photo saved as public/me.png (or .jpg, .jpeg, .webp) is used without editing content.mjs.
+const findPhoto = () => readdirSync(pub).find((f) => /^me\.(png|jpe?g|webp)$/i.test(f)) ?? "";
 
 export function findTodos(value, path = "") {
   if (typeof value === "string") return value.startsWith("TODO") ? [path] : [];
@@ -49,7 +52,7 @@ async function build() {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out);
   cpSync(pub, out, { recursive: true });
-  writeFileSync(join(out, "index.html"), render(c));
+  writeFileSync(join(out, "index.html"), render(c, [], findPhoto()));
   console.log("Built dist/");
 }
 
@@ -62,7 +65,7 @@ function dev(port = Number(process.env.PORT) || 4321) {
         // A changing query makes Node re-read the file, so a refresh shows edits.
         const c = (await import(`${pathToFileURL(contentFile)}?t=${Date.now()}`)).default;
         res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-        return res.end(render(c, findProblems(c)));
+        return res.end(render(c, findProblems(c), findPhoto()));
       }
       const file = resolve(pub, `.${path}`);
       if (!file.startsWith(pub + sep) || !existsSync(file)) return res.writeHead(404).end("Not found");

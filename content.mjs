@@ -5,7 +5,7 @@ export default {
   headline: ["AI Agent Builder", "Full-Stack Developer"], // the two big lines at the top
   intro: "I'm a Computer Science student at Amrita Vishwa Vidyapeetham, Chennai. I build AI agents that check their work, and the web apps around them.",
   status: "Looking for a developer internship", // "" once you have one
-  photo: "", // a file in public/, e.g. "me.png". Until then the robot is shown.
+  photo: "", // leave empty to use public/me.png or me.jpg if it exists; otherwise the robot is shown
   siteUrl: "", // your live address, e.g. "https://yourname.me"
 
   // This is published for anyone to read, so choose an address you are happy to share.

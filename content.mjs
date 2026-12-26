@@ -6,7 +6,7 @@ export default {
   intro: "I'm a Computer Science student at Amrita Vishwa Vidyapeetham, Chennai. I build AI agents that check their work, and the web apps around them.",
   status: "Looking for a developer internship", // "" once you have one
   photo: "", // leave empty to use public/me.png or me.jpg if it exists; otherwise the robot is shown
-  siteUrl: "https://dhruthidhar.vercel.app", // your live address, e.g. "https://yourname.me"
+  siteUrl: "https://dhruthidhar.dev", // your live address, e.g. "https://yourname.me"
 
   // This is published for anyone to read, so choose an address you are happy to share.
   email: "dhruthidhar2@gmail.com",

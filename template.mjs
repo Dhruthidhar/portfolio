@@ -14,6 +14,13 @@ const glyphs = {
   menu: glyph(`<path d="M4 7h16M4 12h16M4 17h16"/>`),
 };
 
+const brand = (d) => `<svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="${d}"/></svg>`;
+const brands = {
+  GitHub: brand("M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"),
+  LinkedIn: brand("M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"),
+};
+const social = (c, cls = "") => ["GitHub", "LinkedIn"].map((n) => { const href = c[n.toLowerCase()]; return href ? `<a class="btn ${cls}" href="${clean(href)}"${cls ? ` aria-label="${n}"` : ""}>${brands[n]}${cls ? "" : `<span>${n}</span>`}</a>` : ""; }).join("");
+
 const robot = `<svg class="robot" viewBox="0 0 360 380" role="img" aria-label="A friendly robot at work" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
 <ellipse cx="184" cy="362" rx="112" ry="10" fill="#111" opacity=".16" stroke="none"/>
 <g class="bob">
@@ -79,6 +86,7 @@ ${url ? `<link rel="canonical" href="${esc(url)}/"><meta property="og:url" conte
 <header>
   <a class="logo" href="#top" aria-label="${clean(c.name)}, back to top">${clean(c.name)[0]}<i>.</i></a>
   <div class="tools">
+    ${social(c, "square")}
     <button class="btn square" id="search-open" aria-label="Search this site">${glyphs.search}</button>
     <button class="btn square" id="theme" aria-label="Dark mode" aria-pressed="false">${glyphs.theme}</button>
     <details id="menu"><summary class="btn square" aria-label="Menu">${glyphs.menu}</summary><nav aria-label="Main">${sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</nav></details>
@@ -94,7 +102,7 @@ ${problems.length ? `<details class="todo"><summary>Preview only: ${problems.len
       <p class="roles">${c.headline.map((h, i) => `<span${i ? "" : ` class="mark"`}>${clean(h)}</span>`).join(" ")}</p>
       <p class="intro">${clean(c.intro)}</p>
       <p class="links">${btn("#projects", "My work", "lime")}${btn("#contact", "Contact")}${btn(c.resume, "Résumé", "yellow")}</p>
-      <p class="social"><a href="${clean(c.github)}">GitHub</a><a href="${clean(c.linkedin)}">LinkedIn</a></p>
+      <p class="links">${social(c)}</p>
     </div>
     <div class="portrait">${c.photo ? `<img src="${esc(c.photo)}" alt="${clean(c.name)}">` : robot}</div>
   </section>
@@ -127,7 +135,7 @@ ${problems.length ? `<details class="todo"><summary>Preview only: ${problems.len
 </main>
 <footer id="contact">
   <div>${label("contact")}<h2>${clean(c.contactTitle)}</h2><p>My inbox is open.</p>
-  <p><a class="mail" href="mailto:${clean(c.email)}">${clean(c.email)}</a></p><p class="links">${btn(c.linkedin, "LinkedIn")}${btn(c.github, "GitHub")}</p></div>
+  <p><a class="mail" href="mailto:${clean(c.email)}">${clean(c.email)}</a></p><p class="links">${social(c)}</p></div>
   <form id="form" data-to="${clean(c.email)}">
     <label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required>
     <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" required></textarea>

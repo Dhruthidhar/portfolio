@@ -25,6 +25,7 @@ export function findProblems(c) {
     if (url && !/^(https?:\/\/|TODO)/.test(url)) problems.push(`${where} must start with https://`);
   };
   file(c.resume, "resume");
+  file(c.photo, "photo");
   for (const key of ["siteUrl", "github", "linkedin"]) link(c[key], key);
   for (const p of [...c.projects, ...c.more]) {
     file(p.image, p.title);
@@ -53,7 +54,7 @@ async function build() {
 }
 
 function dev(port = Number(process.env.PORT) || 4321) {
-  const types = { ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".pdf": "application/pdf" };
+  const types = { ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".pdf": "application/pdf" };
   createServer(async (req, res) => {
     try {
       const path = decodeURIComponent(new URL(req.url, "http://x").pathname);

@@ -29,6 +29,7 @@ const project = (p) => `
     <p class="context">${clean(p.context)}</p>
     ${tags(p.stack)}${links(p)}
   </div>
+  ${p.details?.length ? `<details class="more"><summary>Full details${sr(p.title)}</summary><dl>${p.details.map(([k, v]) => `<div><dt>${clean(k)}</dt><dd>${clean(v)}</dd></div>`).join("")}</dl></details>` : ""}
 </article>`;
 
 const small = (p) => `

@@ -1,9 +1,9 @@
 // Everything on your site comes from this file.
 // Replace every "TODO" value. Set a field to "" to leave it off the site.
 export default {
-  name: "Dhruthidhar",
+  name: "Dhruthidhar V",
   headline: ["AI Agent Builder", "Full-Stack Developer"], // the two big lines at the top
-  intro: "I'm a student at Amrita Vishwa Vidyapeetham, Chennai. I build AI agents that check their work, and the web apps around them.",
+  intro: "I'm a Computer Science student at Amrita Vishwa Vidyapeetham, Chennai. I build AI agents that check their work, and the web apps around them.",
   status: "Looking for a developer internship", // "" once you have one
   siteUrl: "", // your live address, e.g. "https://yourname.me"
 
@@ -27,6 +27,7 @@ export default {
     { value: "14/14", label: "test cases passed" },
   ],
   facts: [
+    ["Studying", "Computer Science and Engineering, class of 2029"],
     ["College", "Amrita Vishwa Vidyapeetham, Chennai"],
     ["Interests", "AI agents, security, web apps"],
     ["Looking for", "Developer internship"],
@@ -51,6 +52,17 @@ export default {
         "Adds about 10 ms to a typical tool call",
       ],
       context: "Built with Team Sentinel for Techfest, IIT Bombay × Zscaler",
+      // Opens when a visitor clicks "Full details". Each line is [heading, text].
+      details: [
+        ["The problem", "An AI agent can be hijacked by text it reads, such as an invoice or a ticket. The broker sits between five company agents and their 26 tools, and checks every call."],
+        ["Four outcomes", "Each call is allowed, allowed and logged for review, sent to a person to confirm, or blocked. Every decision comes with a reason in plain language."],
+        ["Tracks the source of every value", "It remembers where each account, address and target came from, so rewording an attack doesn't get it through."],
+        ["Stops data leaks", "Confidential data is fingerprinted and recognised even when it is Base64, hex or URL encoded."],
+        ["Cleans what agents read", "Hidden instructions are removed from tool results, and text written by outsiders is marked as data."],
+        ["Tamper-evident audit log", "Records are hash-chained and signed with Ed25519, so edits, deletions and reordering are detected."],
+        ["Live controls", "Policy changes apply within a second without a restart. Invalid ones are rejected. A dashboard shows decisions as they happen."],
+        ["Testing", "89 broker tests, a live AI model run where 0 of 90 attacks succeeded, and an end-to-end demo that runs on every push. Attacks were scored with the organisers' own checking tool."],
+      ],
       stack: ["Python", "MCP", "Docker", "GitHub Actions"],
       code: "https://github.com/Dhruthidhar/zerotrust-ai-broker",
       live: "",
@@ -66,7 +78,15 @@ export default {
         "Amounts are calculated by code, never by the AI model",
         "Ignores instructions hidden in the uploaded files",
       ],
-      context: "Built by a team of three for the Forge-a-thon finale",
+      context: "I built the whole project, for our three-person team in the Forge-a-thon finale",
+      details: [
+        ["The problem", "Indian businesses can only claim tax credit on invoices their suppliers have filed. Accountants often check this by hand in Excel every month."],
+        ["Matching engine", "It compares up to 500 rows per file and sorts every invoice into a category, catching typos, duplicates, invalid tax numbers and mismatched amounts."],
+        ["Every figure is traceable", "Each item links to its exact source row. A report is refused if it contains an amount that isn't in the reconciliation."],
+        ["People stay in control", "Supplier emails and journal entries wait for approval. In this version both go to a mock outbox and ledger."],
+        ["Refuses bad input", "A missing column stops the run with a clear message, and unreadable values are flagged instead of guessed."],
+        ["Testing", "14 cases with answers worked out by a separate Python program that shares no code with the agent."],
+      ],
       stack: ["TypeScript", "Node.js", "Express", "MCP"],
       code: "https://github.com/Dhruthidhar/reconforge",
       live: "",

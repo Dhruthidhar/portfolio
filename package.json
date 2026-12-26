@@ -1,0 +1,7 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node --watch build.mjs --dev", "build": "node build.mjs" },
+  "engines": { "node": ">=20" }
+}
